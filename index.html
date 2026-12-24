@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังสะสมผลงานแต่ละโปรเจกต์ของผม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Thai:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ฉากหลังมีมิติ 3D (เปลี่ยนตาม Dark / Light Mode) -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-frame frame-1"></div>
+    <div class="bg-frame frame-2"></div>
+    <canvas id="bgParticles"></canvas>
+  </div>
+
+  <!-- แถบเมนูด้านบน -->
+  <header class="site-header">
+    <a href="#" class="brand" id="brandHome">
+      <span class="brand-mark"></span>
+      <span>คลังสะสมผลงานแต่ละโปรเจกต์ของผม</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="สลับโหมดสี">
+      <span class="toggle-dot"></span>
+      <span class="toggle-label" id="themeLabel">โหมดมืด</span>
+    </button>
+  </header>
+
+  <!-- พื้นที่หลัก -->
+  <main class="container">
+    <!-- ส่วนนำเสนอหัวข้อ -->
+    <section class="hero">
+      <p class="eyebrow">PERSONAL PROJECT ARCHIVE</p>
+      <h1 class="hero-title">คลังสะสมผลงานแต่ละโปรเจกต์ของผม</h1>
+      <p class="hero-subtitle">
+        พื้นที่ส่วนตัวสำหรับเก็บรวบรวม บันทึกแนวคิด และทบทวนรายละเอียดของแต่ละโปรเจกต์ที่ผมลงมือทำในแต่ละช่วงเวลา
+      </p>
+    </section>
+
+    <!-- เลย์เอาต์ 2 คอลัมน์: เส้นเวลาซ้าย + กรอบนิทรรศการ 3D ขวา -->
+    <section class="archive-layout" aria-label="รายการโปรเจกต์">
+      <!-- ฝั่งซ้าย: เส้นเวลานักสะสม -->
+      <div class="timeline-col">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <div id="timelineList" class="timeline-list"></div>
+      </div>
+
+      <!-- ฝั่งขวา: กรอบนิทรรศการ 3 มิติแบบ Sticky -->
+      <aside class="stage-col">
+        <div class="stage-sticky">
+          <div class="stage-card" id="stageCard">
+            <div class="stage-inner" id="stageInner">
+              <div class="stage-meta">
+                <span class="stage-index" id="stageIndex">01</span>
+                <span class="stage-year" id="stageYear">2026</span>
+              </div>
+              <div class="stage-visual" id="stageVisual">
+                <div class="visual-art" id="visualArt"></div>
+              </div>
+              <div class="stage-info">
+                <p class="stage-category" id="stageCategory">—</p>
+                <h2 class="stage-title" id="stageTitle">—</h2>
+                <p class="stage-summary" id="stageSummary">—</p>
+                <button class="btn-open" id="stageOpenBtn" type="button">
+                  <span>เปิดอ่านรายละเอียด</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="stage-hint">ชี้ที่รายการฝั่งซ้ายเพื่อสลับตัวอย่าง หรือคลิกเพื่ออ่านรายละเอียดเชิงลึก</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- หน้ารายละเอียดโปรเจกต์ (Modal) -->
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-backdrop" id="detailBackdrop"></div>
+    <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-topbar">
+        <button class="btn-back" id="detailCloseBtn" type="button">← ย้อนกลับไปคลังผลงาน</button>
+        <span class="detail-code" id="detailCode">PROJECT 01</span>
+      </div>
+
+      <div class="detail-hero">
+        <div class="detail-visual" id="detailVisual"></div>
+        <div class="detail-header-text">
+          <p class="detail-category" id="detailCategory"></p>
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <p class="detail-lead" id="detailLead"></p>
+          <div class="detail-tags" id="detailTags"></div>
+        </div>
+      </div>
+
+      <div class="detail-body" id="detailBody"></div>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <span>บันทึกส่วนตัว • คลังสะสมผลงานแต่ละโปรเจกต์ของผม</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
