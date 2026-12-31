@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>แฟ้มผลงานส่วนตัว • MY ARCHIVE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- เวทีแสดงแฟ้มหมุน 3 มิติ -->
+  <section id="feat">
+    <div class="stage">
+      <header>
+        <div class="hdr-top">
+          <b class="d">แฟ้มผลงานของฉัน • MY ARCHIVE</b>
+          <div class="hdr-controls">
+            <button type="button" class="hdr-btn" id="soundBtn">เสียง: เปิด</button>
+            <button type="button" class="hdr-btn" id="themeBtn">โหมดมืด</button>
+            <a href="#all">ดูแฟ้มทั้งหมด</a>
+          </div>
+        </div>
+        <div class="titles d"></div>
+      </header>
+    </div>
+  </section>
+
+  <!-- ชั้นสันแฟ้มรวมผลงาน -->
+  <section id="all">
+    <h1>คลังผลงาน</h1>
+    <p>กดที่แฟ้มเพื่อหยิบออกมาเปิดดู • คลังส่วนตัวแบบอ่านอย่างเดียว (Read-only)</p>
+    <div class="shelf"></div>
+  </section>
+
+  <!-- หน้าต่างดึงแฟ้มออกมาเปิดอ่าน -->
+  <dialog></dialog>
+
+  <!-- แจ้งเตือนคัดลอก / เปิดปิดเสียง -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
