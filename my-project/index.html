@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>แฟ้มผลงานส่วนตัว • MY ARCHIVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@900&family=Sarabun&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+  <!-- เวทีแสดงแฟ้มหมุน 3 มิติ -->
+  <section id="feat">
+    <div class="stage">
+      <header>
+        <div class="hdr-top">
+          <!-- แบนเนอร์โปรไฟล์สไตล์ Canva (แทนที่ชิปโปรไฟล์เดิม) -->
+          <div class="hdr-brand">
+            <button type="button" class="profile-banner-card" id="profileBtn" aria-label="เปิดดูข้อมูลโปรไฟล์">
+              <!-- พิกัดตรงกับแบบใน Canva -->
+              <svg class="pb" viewBox="40 30 944 426" aria-hidden="true">
+                <defs>
+                  <path id="pbShape" d="M72 34 Q512 4 952 34 A28 28 0 0 0 980 62 V292 A28 28 0 0 0 952 320 Q512 350 72 320 A28 28 0 0 0 44 292 V62 A28 28 0 0 0 72 34 Z"/>
+                  <!-- เงาไล่สีให้ดูนูนออกมา -->
+                  <radialGradient id="pbSide" cx=".5" cy=".42" r=".58"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></radialGradient>
+                  <linearGradient id="pbEdge" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+                  <clipPath id="pbClip"><use href="#pbShape"/></clipPath>
+                  <clipPath id="pbFace"><circle cx="257.5" cy="308" r="129"/></clipPath>
+                <!-- ดัดรูปพื้นหลังให้โป่งแบบเลนส์นูน -->
+                  <filter id="pbBulge" filterUnits="userSpaceOnUse" x="44" y="19" width="936" height="316" color-interpolation-filters="sRGB">
+                    <feImage href="data:image/png;base64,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" x="44" y="19" width="936" height="316" preserveAspectRatio="none" result="map"/>
+                    <feDisplacementMap in="SourceGraphic" in2="map" scale="50" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                </defs>
+                <use class="pb-lift" href="#pbShape" fill="#c8d1da"/>
+                <text class="pb-hint" id="hdrBannerHint" x="596" y="187">โปรไฟล์พื้นหลัง</text>
+                <!-- รูปเต็มอยู่ตรงกลาง ด้านข้างเป็นรูปเดียวกันแบบเบลอ -->
+                <g clip-path="url(#pbClip)">
+                  <g filter="url(#pbBulge)">
+                    <image id="hdrBannerBg" x="44" y="19" width="936" height="316" preserveAspectRatio="xMidYMid slice" style="filter:blur(7px) brightness(.65)"/>
+                    <image id="hdrBanner" x="265" y="35" width="494" height="284" preserveAspectRatio="xMidYMid meet"/>
+                  </g>
+                </g>
+                <use href="#pbShape" fill="url(#pbSide)"/>
+                <use href="#pbShape" fill="url(#pbEdge)"/>
+                <use href="#pbShape" fill="none" stroke="#000" stroke-width="3.5"/>
+                <circle class="pb-lift" cx="257.5" cy="308" r="146" fill="#fff"/>
+                <circle cx="257.5" cy="308" r="130.5" fill="none" stroke="#1f1f1f" stroke-width="3"/>
+                <text class="pb-hint" id="hdrAvatarHint" x="257" y="331">โปรไฟล์</text>
+                <image id="hdrAvatar" x="128.5" y="179" width="258" height="258" preserveAspectRatio="xMidYMid slice" clip-path="url(#pbFace)"/>
+                <text class="pb-name" id="hdrStageName" x="548" y="412">ชื่อวงการ</text>
+                <g class="pb-line">
+                  <rect x="381" y="431.2" width="358" height="3.6"/>
+                  <circle cx="381" cy="433" r="7.5"/><circle cx="739" cy="433" r="7.5"/>
+                </g>
+              </svg>
+            </button>
+            <span class="hdr-badge">READ-ONLY ARCHIVE</span>
+          </div>
+
+          <div class="hdr-controls">
+            <button type="button" class="hdr-btn" id="soundBtn">เสียง: เปิด</button>
+            <button type="button" class="hdr-btn" id="themeBtn">โหมดมืด</button>
+            <a href="#all" class="hdr-link">ดูแฟ้มทั้งหมด ↓</a>
+          </div>
+        </div>
+        <div class="titles d"></div>
+      </header>
+    </div>
+  </section>
+
+  <!-- ชั้นสันแฟ้มรวมผลงาน -->
+  <section id="all">
+    <div class="all-head">
+      <span class="all-eyebrow">ARCHIVE SHELF • INDEX</span>
+      <h1>คลังผลงาน</h1>
+      <p>กดที่แฟ้มเพื่อหยิบออกมาเปิดดู • คลังส่วนตัวแบบอ่านอย่างเดียว (Read-only)</p>
+    </div>
+    <div class="shelf"></div>
+  </section>
+
+  <!-- หน้าต่างดึงแฟ้มออกมาเปิดอ่าน -->
+  <dialog id="workDlg"></dialog>
+
+  <!-- หน้าต่างโปรไฟล์ข้อมูลส่วนตัวเบื้องต้น -->
+  <dialog id="profileDlg" class="profile-dialog"></dialog>
+
+  <!-- แท็บเอกสารลอยขอบขวา (แสดงเมื่อเลื่อนพ้นแถบโปรไฟล์ด้านบน) -->
+  <button type="button" class="creator-tab" id="creatorTabBtn" aria-label="หยิบเอกสารคนสร้างสรรค์ผลงาน">
+    <span class="creator-tab-dot" aria-hidden="true"></span>
+    <span class="creator-tab-text">คนสร้างสรรค์ผลงาน</span>
+  </button>
+
+  <!-- แจ้งเตือนคัดลอก / เปิดปิดเสียง -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+  <script>
+    // ใช้รูปเดียวกับแบนเนอร์เป็นพื้นเบลอด้านข้าง
+    const bannerUrl = document.querySelector("#hdrBanner").getAttribute("href");
+    if (bannerUrl) document.querySelector("#hdrBannerBg").setAttribute("href", bannerUrl);
+  </script>
+</body>
+</html>

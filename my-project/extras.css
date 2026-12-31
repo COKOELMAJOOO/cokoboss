@@ -1,0 +1,42 @@
+.deco { position: absolute; z-index: 2; color: #2f3022; font-size: 15px; line-height: 1.6; }
+.deco b { font-family: var(--font-display); font-size: 20px; }
+.note, .card { top: 52%; width: 250px; padding: 24px 20px 18px; box-shadow: 8px 14px 24px rgba(0,0,0,.28); transition: rotate .25s, translate .25s; }
+.note:hover, .card:hover { rotate: 0deg; translate: 0 -6px; }
+.note { left: 8vw; rotate: -4deg; background: #f3dc8a; }
+.card { right: 8vw; rotate: 3deg; background: repeating-linear-gradient(#f4f0e2 0 25px, #cfd6d4 25px 26px); }
+.note::before, .card::before { content: ""; position: absolute; top: -12px; left: 50%; translate: -50% 0; width: 92px; height: 24px; background: rgba(255,255,255,.55); rotate: -3deg; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.card dl { display: grid; grid-template-columns: 1fr auto; margin: 8px 0; }
+.card dd { font-weight: 800; }
+.card span { display: inline-block; border: 1.5px solid #a4471f; color: #a4471f; padding: 0 8px; margin: 0 6px 6px 0; rotate: -3deg; font-size: 13px; }
+.card button { width: 100%; padding: 7px; border: 0; border-radius: 4px; background: #343527; color: #f4f0e2; }
+.hint { bottom: 24px; left: 0; right: 0; text-align: center; pointer-events: none; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 6px; } }
+.slot { flex: 0 0 52px; height: min(54vh, 440px); border: 2px dashed var(--hairline); border-radius: 4px; display: grid; place-items: center; opacity: .65; }
+.slot span { writing-mode: vertical-rl; font-size: 14px; }
+.shelf { border-bottom: 14px solid #8b7355; }
+@media (max-width: 999px), (max-height: 650px) { .note, .card { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
+/* ฟองสบู่ส่องรูป */
+header { --mx: -300px; --my: -300px; --r: 130px; overflow: hidden; }
+header.peeking { cursor: none; }
+header.peeking button, header.peeking a { cursor: pointer; }
+.peek, .bubble { position: absolute; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.peeking .peek, .peeking .bubble { opacity: 1; }
+.peek { inset: 0; z-index: -1; -webkit-mask: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 92%, #0000 100%); mask: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 92%, #0000 100%); }
+.peek { clip-path: inset(44px 8px 24px round 10px); }
+/* แต่ละฝั่ง: รูปเต็มไม่ถูกตัด + รูปเดียวกันแบบเบลอเติมพื้นที่ที่เหลือ */
+.peek i { position: absolute; top: 44px; bottom: 24px; overflow: hidden; }
+.peek-l { left: 0; width: 56%; --img: url("./assets/iuiuiu.jpg"); }
+.peek-r { right: 0; width: 56%; --img: url("./assets/youoppp.jpg"); -webkit-mask: linear-gradient(to right, #0000, #000 22%); mask: linear-gradient(to right, #0000, #000 22%); }
+.peek-l::before, .peek-r::before { content: ""; position: absolute; inset: -30px; background: var(--img) center / cover; filter: blur(14px); }
+.peek-l::after, .peek-r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 89.3%; background: var(--img) center / contain no-repeat; -webkit-mask: var(--edge); mask: var(--edge); }
+.peek-l::after { left: 0; }
+.peek-r::after { right: 0; }
+.peek i:not(.peek-seam) { --w: min(177.8cqh, 100%); --edge: linear-gradient(to right, #0000 calc(50% - var(--w) / 2), #000 calc(50% - var(--w) / 2 + 40px), #000 calc(50% + var(--w) / 2 - 40px), #0000 calc(50% + var(--w) / 2)); container-type: size; }
+.peek i.missing::after { content: attr(data-msg); display: grid; place-items: center; background: #343527; color: #fff; font-size: 14px; text-align: center; -webkit-mask: none; mask: none; }
+.peek-seam { left: 42%; width: 16%; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); -webkit-mask: linear-gradient(to right, #0000, #000 40% 60%, #0000); mask: linear-gradient(to right, #0000, #000 40% 60%, #0000); }
+.bubble { left: calc(var(--mx) - var(--r)); top: calc(var(--my) - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; z-index: 10; border: 1px solid rgba(255,255,255,.75);
+  background: radial-gradient(ellipse 22% 12% at 32% 20%, rgba(255,255,255,.8), #0000 100%), radial-gradient(circle, #0000 60%, rgba(150,220,255,.22) 78%, rgba(255,160,230,.3) 90%, rgba(255,240,170,.35));
+  box-shadow: inset 0 0 22px rgba(255,255,255,.45), 0 8px 24px rgba(0,0,0,.25); }
+.peeking .pb-name, .peeking .titles span { paint-order: stroke; stroke: #fff; stroke-width: 6px; text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
