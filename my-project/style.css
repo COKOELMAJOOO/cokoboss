@@ -1,11 +1,12 @@
 /* =====================================================================
-
 Typography (Offline-first + TorsilpOrigami ready)
 วางไฟล์ฟอนต์ไว้ที่ assets/fonts/TorsilpOrigami.ttf
 ===================================================================== */
 @font-face {
 font-family: "TorsilpOrigami";
-src: local("TorsilpOrigami"), url("./assets/fonts/TorsilpOrigami.ttf") format("truetype");
+src: local("TorsilpOrigami"),
+url("./assets/fonts/TorsilpOrigami.otf") format("opentype"),
+url("./assets/fonts/TorsilpOrigami.ttf") format("truetype");
 font-display: swap;
 }
 
@@ -55,27 +56,85 @@ color: var(--t);
 }
 
 /* =====================================================================
-2. Featured 3D Scroll Stage (#feat)
+2. Featured 3D Scroll Stage (#feat) & Drafting Grid
 ===================================================================== */
 #feat { position: relative; }
-.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1400px; }
+.stage {
+position: sticky;
+top: 0;
+height: 100vh;
+overflow: hidden;
+perspective: 1400px;
+background-image:
+radial-gradient(circle at 50% 42%, rgba(200, 120, 30, 0.08), transparent 58%),
+linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+background-size: 100% 100%, 48px 48px, 48px 48px;
+}
 
 header {
 position: absolute;
 top: 0; left: 0; right: 0;
 z-index: 5;
-background: var(--bg);
+background: color-mix(in srgb, var(--bg) 82%, transparent);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
 border-bottom: 1px solid var(--hairline);
-padding: 11px 16px;
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+padding: 12px 16px 10px;
 }
 
 .hdr-top {
 font-size: 13px;
 display: flex;
 justify-content: space-between;
-align-items: center;
+align-items: flex-start;
 gap: 12px;
 flex-wrap: wrap;
+}
+
+.hdr-brand {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+/* แบนเนอร์โปรไฟล์ตามแบบ Canva */
+.hdr-brand { display: contents; }
+.hdr-badge { order: 1; align-self: center; }
+.hdr-controls { order: 2; }
+.profile-banner-card {
+order: 3;
+display: block;
+width: min(560px, 100%, 62vh);
+margin: 0 max(0px, calc((100% - min(560px, 62vh)) / 2));
+padding: 0;
+border: 0;
+background: transparent;
+}
+.pb { display: block; width: 100%; height: auto; overflow: visible; }
+.pb-lift { filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.36)); }
+@media (min-width: 1000px) {
+.hdr-badge { position: absolute; top: 16px; left: 16px; }
+.hdr-controls { position: absolute; top: 12px; right: 16px; }
+}
+.pb text { text-anchor: middle; }
+.pb-hint { font: 400 30px "Sarabun", Tahoma, sans-serif; fill: #000; }
+.pb-name { font: 850 68px var(--font-display); fill: #000; }
+.pb-line { fill: #000; }
+html[data-theme="dark"] :is(.pb-name, .pb-line) { fill: var(--ink); }
+
+.hdr-badge {
+font-family: var(--font-mono);
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.08em;
+padding: 2px 8px;
+border-radius: 999px;
+border: 1px solid var(--accent);
+color: var(--accent);
+background: rgba(200, 120, 30, 0.08);
 }
 
 .hdr-controls {
@@ -90,13 +149,19 @@ font-size: 12px;
 border: 1px solid var(--hairline);
 background: transparent;
 border-radius: 999px;
-padding: 3px 10px;
+padding: 4px 11px;
 font-size: 11.5px;
 transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .hdr-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-header a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.hdr-link {
+color: inherit;
+text-decoration: none;
+font-weight: 700;
+border-bottom: 1px solid var(--accent);
+padding-bottom: 1px;
+}
 
 .titles {
 position: relative;
@@ -104,27 +169,37 @@ display: flex;
 gap: 48px;
 white-space: nowrap;
 transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-margin-top: 6px;
+margin-top: 8px;
 }
 .titles span { font-size: clamp(20px, 3.4vw, 36px); opacity: 0.35; transition: opacity 0.35s ease; }
 .titles span.on { opacity: 1; }
 
-.back { position: absolute; inset: 104px 14px 14px; border-radius: 8px; }
+.back { position: absolute; inset: 176px 14px 14px; border-radius: 8px; }
 
 .file {
 position: absolute;
-left: 50%; top: 54%;
+left: 50%; top: 62%;
 width: min(330px, 66vw);
 aspect-ratio: 3 / 4;
 margin: calc(min(330px, 66vw) * -0.67) 0 0 calc(min(330px, 66vw) / -2);
-border: 0;
+border: 1px solid rgba(0, 0, 0, 0.14);
 padding: 24px;
 text-align: left;
 display: flex;
 flex-direction: column;
 justify-content: space-between;
-box-shadow: 24px 34px 40px rgba(0, 0, 0, 0.33), 7px 7px 0 rgba(0, 0, 0, 0.33);
+box-shadow:
+22px 32px 44px rgba(0, 0, 0, 0.30),
+8px 8px 0 rgba(0, 0, 0, 0.22),
+inset 0 1px 0 rgba(255, 255, 255, 0.35);
 border-radius: 3px;
+transition: box-shadow 0.25s ease;
+}
+.file:hover {
+box-shadow:
+28px 38px 52px rgba(0, 0, 0, 0.36),
+10px 10px 0 rgba(0, 0, 0, 0.25),
+inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .file h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.15; }
 
@@ -156,10 +231,32 @@ background-position: center;
 3. Folder Shelf (#all)
 ===================================================================== */
 #all { min-height: 100vh; padding: 56px 0 48px; overflow: hidden; }
-#all h1 { font-size: clamp(36px, 8vw, 84px); padding: 0 20px; line-height: 1.05; }
-#all > p { padding: 8px 20px 0; color: var(--ink); opacity: 0.78; font-size: 14px; }
+.all-head {
+padding: 0 20px 14px;
+border-bottom: 1px dashed var(--hairline);
+margin-bottom: 8px;
+}
+.all-eyebrow {
+display: inline-block;
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: var(--accent);
+margin-bottom: 6px;
+}
+#all h1 { font-size: clamp(36px, 8vw, 84px); line-height: 1.05; }
+.all-head > p { padding-top: 8px; color: var(--ink); opacity: 0.78; font-size: 14px; }
 
-.shelf { display: flex; align-items: flex-end; overflow-x: auto; padding: 54px 20px 30px; gap: 4px; scrollbar-width: thin; }
+.shelf {
+display: flex;
+align-items: flex-end;
+overflow-x: auto;
+padding: 54px 20px 30px;
+gap: 4px;
+scrollbar-width: thin;
+background: linear-gradient(to top, rgba(0, 0, 0, 0.06), transparent 65%);
+}
 
 .spine {
 flex: 0 0 78px;
@@ -187,9 +284,9 @@ border-radius: 3px 0 0 3px;
 .spine .tab { right: 0; top: var(--y); }
 
 /* =====================================================================
-4. Pull-Out & Open Folder Dialog
+4. Pull-Out & Open Folder Dialog (#workDlg)
 ===================================================================== */
-dialog {
+dialog#workDlg {
 margin: auto;
 padding: 0;
 border: 0;
@@ -220,6 +317,7 @@ color: var(--ink);
 overflow: auto;
 border-left: 14px solid var(--c);
 gap: 10px;
+box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 .page .art { flex: 0 0 38%; margin: 6px 0; }
 .page-meta { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.78; }
@@ -228,6 +326,198 @@ gap: 10px;
 
 .cover { transform-origin: left; backface-visibility: hidden; justify-content: space-between; pointer-events: none; }
 .cover h2 { font-size: 32px; line-height: 1.15; }
+
+/* =====================================================================
+5. Profile Card Dialog (#profileDlg)
+===================================================================== */
+dialog.profile-dialog {
+margin: auto;
+padding: 0;
+border: 1px solid var(--hairline);
+border-radius: 16px;
+background: var(--page-bg);
+color: var(--ink);
+width: min(440px, 92vw);
+max-height: 86vh;
+overflow: auto;
+box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.pf-card {
+padding: 24px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.pf-top {
+display: flex;
+align-items: center;
+gap: 16px;
+padding-bottom: 14px;
+border-bottom: 1px dashed var(--hairline);
+}
+
+.pf-avatar-lg {
+width: 72px;
+height: 72px;
+border-radius: 16px;
+overflow: hidden;
+display: grid;
+place-items: center;
+background: var(--accent);
+color: #fff;
+font-family: var(--font-display);
+font-size: 28px;
+font-weight: 800;
+flex-shrink: 0;
+border: 2px solid var(--hairline);
+}
+
+.pf-avatar-lg img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.pf-name-wrap h2 {
+font-size: 24px;
+line-height: 1.2;
+}
+
+.pf-role {
+display: inline-block;
+margin-top: 4px;
+font-family: var(--font-mono);
+font-size: 11px;
+font-weight: 700;
+color: var(--accent);
+}
+
+.pf-info-list {
+display: grid;
+gap: 10px;
+}
+
+.pf-info-row {
+display: flex;
+justify-content: space-between;
+gap: 12px;
+padding: 9px 12px;
+border-radius: 8px;
+border: 1px solid var(--hairline);
+background: rgba(0, 0, 0, 0.03);
+font-size: 13.5px;
+}
+
+.pf-info-row span:first-child {
+font-family: var(--font-mono);
+font-size: 11.5px;
+opacity: 0.72;
+}
+
+.pf-info-row strong {
+text-align: right;
+}
+
+.pf-bio {
+padding: 12px 14px;
+border-left: 3px solid var(--accent);
+background: rgba(200, 120, 30, 0.06);
+border-radius: 0 8px 8px 0;
+font-size: 13.5px;
+line-height: 1.6;
+}
+
+.pf-close {
+width: 100%;
+padding: 10px 14px;
+border-radius: 8px;
+border: 1px solid var(--ink);
+background: var(--ink);
+color: var(--bg);
+font-weight: 700;
+font-size: 13.5px;
+transition: opacity 0.2s ease;
+}
+.pf-close:hover { opacity: 0.9; }
+
+/* =====================================================================
+6. Floating Side Document Tab ("คนสร้างสรรค์ผลงาน")
+===================================================================== */
+.creator-tab {
+position: fixed;
+right: 0;
+top: 50%;
+z-index: 60;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 16px 10px 16px 12px;
+writing-mode: vertical-rl;
+text-orientation: mixed;
+border: 1px solid var(--hairline);
+border-right: 0;
+border-radius: 12px 0 0 12px;
+background: var(--page-bg);
+color: var(--ink);
+font-family: var(--font-display);
+font-size: 13px;
+font-weight: 800;
+letter-spacing: 0.04em;
+box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.22);
+transform: translate(115%, -50%);
+opacity: 0;
+pointer-events: none;
+transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+opacity 0.28s ease,
+padding-right 0.22s ease,
+border-color 0.22s ease;
+}
+
+.creator-tab.show {
+transform: translate(0, -50%);
+opacity: 1;
+pointer-events: auto;
+}
+
+.creator-tab.show:hover {
+padding-right: 18px;
+border-color: var(--accent);
+}
+
+.creator-tab-dot {
+width: 8px;
+height: 8px;
+border-radius: 999px;
+background: var(--accent);
+flex-shrink: 0;
+}
+
+/* แอนิเมชันดึงเอกสารโปรไฟล์ออกมาจากขอบขวา */
+dialog.profile-dialog.from-tab[open] {
+animation: pullDocRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+dialog.profile-dialog.from-tab::backdrop {
+animation: fade 0.35s ease;
+}
+
+@keyframes pullDocRight {
+0% {
+opacity: 0;
+transform: translateX(120px) rotate(5deg) scale(0.92);
+}
+65% {
+opacity: 1;
+transform: translateX(-8px) rotate(-1deg) scale(1.01);
+}
+100% {
+opacity: 1;
+transform: translateX(0) rotate(0deg) scale(1);
+}
+}
 
 .toast {
 position: fixed;
@@ -245,53 +535,6 @@ pointer-events: none;
 transition: opacity 0.25s ease;
 }
 .toast.show { opacity: 1; }
-
-/* =====================================================================
-5. Empty State (เมื่อยังไม่มีผลงานในคลัง)
-===================================================================== */
-.empty-stage {
-position: absolute;
-inset: 110px 20px 24px;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-text-align: center;
-gap: 14px;
-padding: 28px;
-border: 1.5px dashed var(--hairline);
-border-radius: 16px;
-}
-.empty-badge {
-font-family: var(--font-mono);
-font-size: 11.5px;
-letter-spacing: 0.08em;
-text-transform: uppercase;
-padding: 5px 12px;
-border-radius: 999px;
-border: 1px solid var(--accent);
-color: var(--accent);
-}
-.empty-stage h2 { font-size: clamp(24px, 4vw, 38px); line-height: 1.2; }
-.empty-stage p { max-width: 520px; font-size: 14.5px; line-height: 1.65; opacity: 0.78; }
-.empty-code {
-font-family: var(--font-mono);
-font-size: 12px;
-padding: 8px 14px;
-border-radius: 10px;
-border: 1px solid var(--hairline);
-background: var(--page-bg);
-color: var(--ink);
-}
-.empty-shelf {
-width: 100%;
-padding: 48px 24px;
-text-align: center;
-border: 1.5px dashed var(--hairline);
-border-radius: 14px;
-opacity: 0.85;
-}
-.empty-shelf strong { display: block; font-size: 18px; margin-bottom: 6px; }
 
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

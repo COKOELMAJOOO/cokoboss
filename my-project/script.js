@@ -1,7 +1,20 @@
 /* =====================================================================
+   0. Personal Profile Data (แก้ข้อมูลโปรไฟล์ตรงนี้ได้เลย)
+      - ถ้ามีรูปโปรไฟล์ ให้นำไฟล์ไปวางใน my-project/assets/profile.jpg
+        แล้วใส่ path ในช่อง avatar เช่น "./assets/profile.jpg"
+   ===================================================================== */
+const profile = {
+  stageName: "ชื่อวงการ",
+  avatar: "", // ตัวอย่าง: "./assets/profile.jpg"
+  banner: "./assets/pppoooppp.jpg", // ตัวอย่าง: "./assets/profile-banner.png" (รูปแบนเนอร์ที่ทำจาก Canva)
+  role: "Web & Creative Builder",
+  origin: "ชลบุรี, ประเทศไทย",
+  status: "เปิดรับงาน / สะสมผลงาน",
+  bio: "สวัสดีครับ ยินดีต้อนรับเข้าสู่คลังผลงานส่วนตัว พื้นที่นี้สร้างขึ้นเพื่อรวบรวมโปรเจกต์และให้ลูกค้าเข้ามาดูเครดิตได้อย่างสะดวก"
+};
+
+/* =====================================================================
    1. Personal Archive Works Data (แก้ข้อมูลผลงานตรงนี้ที่เดียว)
-      - status: "review" จะขึ้นป้ายสีแดง "อยู่ในระหว่างตรวจสอบ"
-      - status: "ready"  จะขึ้นป้ายสีเขียว "สำเร็จแล้ว"
    ===================================================================== */
 const works = [
   {
@@ -56,18 +69,96 @@ function playSfx(kind) {
 }
 
 /* =====================================================================
-   3. Folder Pull-Out & Open Choreography
+   3. Profile Chip & Modal Setup
    ===================================================================== */
 const $ = (s) => document.querySelector(s);
-const stage = $(".stage"), titles = $(".titles"), shelf = $(".shelf"), dlg = $("dialog"), feat = $("#feat");
+const profileBtn = $("#profileBtn");
+const profileDlg = $("#profileDlg");
+const creatorTabBtn = $("#creatorTabBtn");
+const hdrAvatar = $("#hdrAvatar");
+const hdrBanner = $("#hdrBanner");
+const hdrStageName = $("#hdrStageName");
+
+const avatarInner = profile.avatar
+  ? `<img src="${profile.avatar}" alt="${profile.stageName}" onerror="this.remove()">`
+  : (profile.stageName.trim().charAt(0).toUpperCase() || "P");
+
+[[hdrAvatar, profile.avatar, "#hdrAvatarHint"], [hdrBanner, profile.banner, "#hdrBannerHint"]].forEach(([el, url, hint]) => {
+  if (!url) return;
+  el.addEventListener("load", () => document.querySelector(hint).remove(), { once: true });
+  el.setAttribute("href", url);
+});
+hdrStageName.textContent = profile.stageName;
+
+function openProfile(fromTab = false) {
+  playSfx("open");
+  profileDlg.classList.toggle("from-tab", fromTab);
+  profileDlg.innerHTML = `
+    <div class="pf-card">
+      <div class="pf-top">
+        <div class="pf-avatar-lg">${avatarInner}</div>
+        <div class="pf-name-wrap">
+          <h2>${profile.stageName}</h2>
+          <span class="pf-role">${profile.role}</span>
+        </div>
+      </div>
+
+      <div class="pf-info-list">
+        <div class="pf-info-row">
+          <span>มาจาก / ที่อยู่</span>
+          <strong>${profile.origin}</strong>
+        </div>
+        <div class="pf-info-row">
+          <span>สถานะปัจจุบัน</span>
+          <strong>${profile.status}</strong>
+        </div>
+      </div>
+
+      <div class="pf-bio">${profile.bio}</div>
+
+      <button type="button" class="pf-close" id="pfCloseBtn">เก็บเอกสารโปรไฟล์</button>
+    </div>
+  `;
+  profileDlg.showModal();
+  profileDlg.querySelector("#pfCloseBtn").onclick = () => {
+    playSfx("close");
+    profileDlg.close();
+  };
+}
+
+profileBtn.onclick = () => openProfile(false);
+if (creatorTabBtn) {
+  creatorTabBtn.onclick = () => openProfile(true);
+}
+
+profileDlg.addEventListener("click", (e) => {
+  if (e.target === profileDlg) {
+    playSfx("close");
+    profileDlg.close();
+  }
+});
+
+// แสดงแท็บเอกสารด้านขวาเมื่อเลื่อนลงมาพ้นแถบโปรไฟล์ด้านบน
+function toggleCreatorTab() {
+  if (!creatorTabBtn) return;
+  const scrolledPastHeader = window.scrollY > 180;
+  creatorTabBtn.classList.toggle("show", scrolledPastHeader);
+}
+window.addEventListener("scroll", toggleCreatorTab, { passive: true });
+toggleCreatorTab();
+
+/* =====================================================================
+   4. Folder Pull-Out & Open Choreography
+   ===================================================================== */
+const stage = $(".stage"), titles = $(".titles"), shelf = $(".shelf"), dlg = $("#workDlg"), feat = $("#feat");
 const toast = $("#toast");
 const artHtml = (w) => {
   const fallback = `background-image:linear-gradient(160deg,#0000 55%,#0005 55%),radial-gradient(circle at 70% 30%,#fff7 0 12%,#0000 12.5%)`;
-  if (w.svg) return `<div class="art" style="position:relative;min-height:0;overflow:hidden;">${w.svg}</div>`;
+  if (w.svg) return `<div class="art" style="position:relative;min-height:0;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);">${w.svg}</div>`;
   if (w.img) {
-    return `<div class="art" style="position:relative;min-height:0;overflow:hidden;${fallback}"><img src="${w.img}" alt="${w.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" onerror="this.style.display='none'"></div>`;
+    return `<div class="art" style="position:relative;min-height:0;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);${fallback}"><img src="${w.img}" alt="${w.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;" onerror="this.style.display='none'"></div>`;
   }
-  return `<div class="art" style="position:relative;min-height:0;overflow:hidden;${fallback}"></div>`;
+  return `<div class="art" style="position:relative;min-height:0;overflow:hidden;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);${fallback}"></div>`;
 };
 const styleVar = (w) => `--c:${w.c};--t:${w.t}`;
 let src, busy, toastTimer;
@@ -121,32 +212,46 @@ async function show(w, el) {
   playSfx("open");
 
   const statusBadge = w.status === "review"
-    ? `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid #dc2626;color:#dc2626;background:rgba(220,38,38,0.08);font-size:12px;font-weight:700;border-radius:6px;margin-bottom:6px;width:fit-content;">● อยู่ในระหว่างตรวจสอบ</div>`
-    : `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid #16a34a;color:#15803d;background:rgba(22,163,74,0.12);font-size:12px;font-weight:700;border-radius:6px;margin-bottom:6px;width:fit-content;">✓ สำเร็จแล้ว</div>`;
+    ? `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid #dc2626;color:#dc2626;background:rgba(220,38,38,0.08);font-size:11.5px;font-weight:700;border-radius:999px;width:fit-content;">● อยู่ในระหว่างตรวจสอบ</div>`
+    : `<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid #16a34a;color:#15803d;background:rgba(22,163,74,0.12);font-size:11.5px;font-weight:700;border-radius:999px;width:fit-content;">✓ สำเร็จแล้ว</div>`;
 
   const openBtn = w.link
-    ? `<a href="${w.link}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;border:1px solid currentColor;padding:9px 10px;font-size:13px;font-weight:700;color:inherit;background:rgba(0,0,0,0.05);">เปิดดูเนื้อหาข้างใน</a>`
+    ? `<a href="${w.link}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:9px 10px;font-size:13px;font-weight:700;color:var(--bg);background:var(--ink);">เปิดดูเนื้อหาข้างใน ↗</a>`
     : "";
 
   dlg.innerHTML = `
     <div class="fly" style="${styleVar(w)}">
       <div class="page" style="position:relative;">
-        <div class="page-meta">works/${w.folder}/index.html • ${w.year}</div>
-        ${statusBadge}
-        <h2>${w.name}</h2>
-        <p>${w.type}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--hairline);padding-bottom:8px;">
+          <span class="page-meta">REF • works/${w.folder}/</span>
+          ${statusBadge}
+        </div>
+        <h2 style="font-size:26px;line-height:1.2;margin-top:2px;">${w.name}</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;font-family:var(--font-mono);opacity:0.85;">
+          <span style="padding:2px 8px;border:1px solid var(--hairline);border-radius:4px;">หมวด: ${w.type}</span>
+          <span style="padding:2px 8px;border:1px solid var(--hairline);border-radius:4px;">ปี ${w.year}</span>
+        </div>
         ${artHtml(w)}
-        <p>${w.desc}</p>
-        <div class="page-actions">
+        <div style="padding:10px 12px;border:1px solid var(--hairline);border-radius:6px;background:rgba(0,0,0,0.03);font-size:13.5px;line-height:1.55;">
+          ${w.desc}
+        </div>
+        <div class="page-actions" style="padding-top:6px;">
           ${openBtn}
-          <button type="button" id="copyBtn">คัดลอกอ้างอิง</button>
-          <button type="button" id="closeBtn">เก็บแฟ้มเข้าชั้น</button>
+          <button type="button" id="copyBtn" style="border-radius:6px;">คัดลอกอ้างอิง</button>
+          <button type="button" id="closeBtn" style="border-radius:6px;">เก็บแฟ้ม</button>
         </div>
       </div>
-      <div class="cover paper">
-        <h2>${w.name}</h2>
+      <div class="cover paper" style="justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;opacity:0.75;border-bottom:1px solid currentColor;padding-bottom:6px;">
+          <span>ARCHIVE FILE</span>
+          <span>${w.year}</span>
+        </div>
+        <h2 style="margin-top:8px;">${w.name}</h2>
         ${artHtml(w)}
-        <span>${w.type}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;border-top:1px solid currentColor;padding-top:6px;">
+          <span>${w.type}</span>
+          <span style="font-family:var(--font-mono);opacity:0.8;">OPEN →</span>
+        </div>
       </div>
     </div>`;
 
@@ -189,66 +294,52 @@ async function close() {
 dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
 
 /* =====================================================================
-   4. Build Stage & Shelf (Empty State or Works List)
+   5. Build Stage & Shelf
    ===================================================================== */
 const backs = [], files = [], names = [];
 
-if (works.length === 0) {
-  feat.style.height = "100vh";
-  const statusLabel = document.createElement("span");
-  statusLabel.className = "on";
-  statusLabel.textContent = "ยังไม่มีผลงานในคลัง";
-  titles.append(statusLabel);
+works.forEach((w, i) => {
+  const b = document.createElement("div");
+  b.className = "back paper";
+  b.style.cssText = styleVar(w) + ";filter:saturate(.8) brightness(.92)";
 
-  const emptyHero = document.createElement("div");
-  emptyHero.className = "empty-stage";
-  emptyHero.innerHTML = `
-    <span class="empty-badge">EMPTY ARCHIVE • 0 PROJECTS</span>
-    <h2>ยังไม่มีผลงาน / ยังไม่มีโปรเจกต์</h2>
-    <p>โครงสร้างเว็บ HTML, CSS และ JavaScript พร้อมใช้งานแล้ว แต่ตอนนี้ยังไม่มีรายการผลงานในคลัง ระบบจะเริ่มแสดงแฟ้ม 3 มิติและชั้นสันแฟ้มโดยอัตโนมัติเมื่อคุณเพิ่มข้อมูลโปรเจกต์เข้าไป</p>
-    <div class="empty-code">เพิ่มรายการลงในตัวแปร <strong>const works = [ ... ]</strong> ในไฟล์ <strong>script.js</strong></div>
+  const f = document.createElement("button");
+  f.className = "file paper";
+  f.style.cssText = styleVar(w);
+  f.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;font-family:var(--font-mono);font-size:11px;opacity:0.75;border-bottom:1px solid currentColor;padding-bottom:6px;">
+      <span>NO. ${String(i + 1).padStart(2, "0")}</span>
+      <span>${w.year}</span>
+    </div>
+    <h2 style="margin-top:8px;">${w.name}</h2>
+    ${artHtml(w)}
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;font-weight:700;border-top:1px solid currentColor;padding-top:6px;">
+      <span>${w.type}</span>
+      <span style="font-family:var(--font-mono);font-size:11px;">${w.status === "review" ? "● ตรวจสอบ" : "✓ พร้อมดู"}</span>
+    </div>
+    <span class="tab paper">แฟ้ม ${i + 1}</span>
   `;
-  stage.append(emptyHero);
+  f.onclick = () => show(w, f);
 
-  const emptyShelf = document.createElement("div");
-  emptyShelf.className = "empty-shelf";
-  emptyShelf.innerHTML = `
-    <strong>ชั้นแฟ้มยังว่างอยู่</strong>
-    <span>เมื่อใส่โปรเจกต์แล้ว แฟ้มผลงานจะถูกจัดเรียงขึ้นมาตรงนี้โดยอัตโนมัติ</span>
-  `;
-  shelf.append(emptyShelf);
-} else {
-  works.forEach((w, i) => {
-    const b = document.createElement("div");
-    b.className = "back paper";
-    b.style.cssText = styleVar(w) + ";filter:saturate(.8) brightness(.92)";
+  const n = document.createElement("span");
+  n.textContent = w.name;
+  stage.append(b, f);
+  titles.append(n);
+  backs.push(b); files.push(f); names.push(n);
 
-    const f = document.createElement("button");
-    f.className = "file paper";
-    f.style.cssText = styleVar(w);
-    f.innerHTML = `<h2>${w.name}</h2>${artHtml(w)}<span>${w.type}</span><span class="tab paper">แฟ้ม ${i + 1}</span>`;
-    f.onclick = () => show(w, f);
+  const s = document.createElement("div");
+  s.className = "spine";
+  s.tabIndex = 0;
+  s.setAttribute("role", "button");
+  s.setAttribute("aria-label", w.name);
+  s.style.cssText = styleVar(w) + `;--y:${30 + (i % 4) * 55}px;transition-delay:${i * 70}ms`;
+  s.innerHTML = `<div class="face paper"><span class="v d">${w.name}</span></div><span class="tab paper">${w.type}</span>`;
+  s.onclick = () => show(w, s);
+  s.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(w, s); } };
+  shelf.append(s);
+});
 
-    const n = document.createElement("span");
-    n.textContent = w.name;
-    stage.append(b, f);
-    titles.append(n);
-    backs.push(b); files.push(f); names.push(n);
-
-    const s = document.createElement("div");
-    s.className = "spine";
-    s.tabIndex = 0;
-    s.setAttribute("role", "button");
-    s.setAttribute("aria-label", w.name);
-    s.style.cssText = styleVar(w) + `;--y:${30 + (i % 4) * 55}px;transition-delay:${i * 70}ms`;
-    s.innerHTML = `<div class="face paper"><span class="v d">${w.name}</span></div><span class="tab paper">${w.type}</span>`;
-    s.onclick = () => show(w, s);
-    s.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(w, s); } };
-    shelf.append(s);
-  });
-
-  feat.style.height = works.length * 100 + "vh";
-}
+feat.style.height = Math.max(works.length, 1) * 100 + "vh";
 
 function draw() {
   if (works.length === 0) return;
@@ -256,8 +347,8 @@ function draw() {
   works.forEach((_, i) => {
     const d = i - p, vis = Math.abs(d) < 1;
     files[i].style.visibility = backs[i].style.visibility = vis ? "visible" : "hidden";
-    backs[i].style.transform = `translateY(${d * (h - 104)}px)`;
-    backs[i].style.clipPath = `inset(${Math.max(0, -d * (h - 104))}px 0 0 0 round 8px)`;
+    backs[i].style.transform = `translateY(${d * (h - 112)}px)`;
+    backs[i].style.clipPath = `inset(${Math.max(0, -d * (h - 112))}px 0 0 0 round 8px)`;
     files[i].style.transform = `translateY(${d * h * 0.95}px) rotateZ(${-9 - d * 28}deg) rotateY(${-22 + d * 85}deg) rotateX(${8 + d * 30}deg)`;
   });
   const cur = Math.round(p);
@@ -266,7 +357,7 @@ function draw() {
 }
 
 /* =====================================================================
-   5. Controls & Observers
+   6. Controls & Observers
    ===================================================================== */
 const soundBtn = $("#soundBtn");
 const themeBtn = $("#themeBtn");
